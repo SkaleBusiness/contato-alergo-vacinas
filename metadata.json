@@ -1,0 +1,6 @@
+{
+  "name": "Alergo Vacinas | Clínica de Vacinação",
+  "description": "Alergo Vacinas, clínica de vacinação em Rio Verde – GO. Proteção e cuidado em todas as fases da vida. Fale com nossa equipe pelo WhatsApp e saiba mais sobre vacinação.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

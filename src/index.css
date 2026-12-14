@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-alergo-blue: #00B4F7;
+  --color-alergo-turquoise: #12CBB5;
+  --color-alergo-deep-turquoise: #008F91;
+  --color-alergo-deep-blue: #006B85;
+  --color-alergo-mid-blue: #008FC4;
+  --color-alergo-soft-green: #E6F8F6;
+  --color-alergo-light-blue: #EAF8FF;
+  --color-alergo-soft-gray: #F4F7F8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #006B85;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: linear-gradient(
+      160deg,
+      #00B4F7 0%,
+      #008FC4 30%,
+      #008F91 65%,
+      #006B85 100%
+    );
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Continuous page-wide institutional backdrop */
+.alergo-aurora-canvas {
+  background: linear-gradient(
+    160deg,
+    #00B4F7 0%,
+    #008FC4 30%,
+    #008F91 65%,
+    #006B85 100%
+  );
+}
+
+/* Ambient Aurora & Luminescence Orbs (GPU compositor transform + opacity only) */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.96);
+    opacity: 0.68;
+  }
+}
+
+@keyframes bokehFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0) scale(1.12);
+    opacity: 0.62;
+  }
+}
+
+@keyframes shimmerGlide {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  32% {
+    transform: translate3d(235%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.aurora-orb-a {
+  animation: auroraDriftA 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-orb-b {
+  animation: auroraDriftB 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.bokeh-particle {
+  animation: bokehFloat 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.shimmer-sweep {
+  animation: shimmerGlide 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.shimmer-sweep-delayed {
+  animation: shimmerGlide 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: 2.6s;
+  will-change: transform, opacity;
+}
+
+/* Mandatory seamless progressive transparency mask for hero photograph */
+.hero-photo-mask {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.90) 49%,
+    rgba(0, 0, 0, 0.65) 61%,
+    rgba(0, 0, 0, 0.35) 74%,
+    rgba(0, 0, 0, 0.10) 85%,
+    transparent 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.90) 49%,
+    rgba(0, 0, 0, 0.65) 61%,
+    rgba(0, 0, 0, 0.35) 74%,
+    rgba(0, 0, 0, 0.10) 85%,
+    transparent 94%,
+    transparent 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+/* On wider viewports, feather horizontal edges seamlessly into the Aurora canvas */
+@media (min-width: 640px) {
+  .hero-photo-side-feather {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.65) 4%,
+      #000 10%,
+      #000 90%,
+      rgba(0, 0, 0, 0.65) 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.65) 4%,
+      #000 10%,
+      #000 90%,
+      rgba(0, 0, 0, 0.65) 96%,
+      transparent 100%
+    );
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   ADVANCED LIQUID GLASS & CHROMA GLASS SURFACES
+   ============================================================ */
+
+/* 1. Turquoise Liquid Glass — Primary CTA */
+.liquid-glass-turquoise {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 203, 181, 0.44) 0%,
+    rgba(0, 180, 247, 0.28) 52%,
+    rgba(0, 143, 145, 0.48) 100%
+  );
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  box-shadow:
+    0 18px 40px -12px rgba(0, 72, 92, 0.48),
+    0 6px 18px -4px rgba(18, 203, 181, 0.34),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(18, 203, 181, 0.32);
+}
+
+.liquid-glass-turquoise:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 203, 181, 0.56) 0%,
+    rgba(0, 180, 247, 0.36) 52%,
+    rgba(0, 143, 145, 0.56) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 22px 46px -12px rgba(0, 72, 92, 0.56),
+    0 8px 24px -4px rgba(18, 203, 181, 0.46),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(18, 203, 181, 0.4);
+}
+
+/* 2. Blue Liquid Glass — Consulte sua vacina */
+.liquid-glass-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(0, 180, 247, 0.22) 50%,
+    rgba(0, 143, 196, 0.28) 100%
+  );
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 14px 32px -12px rgba(0, 62, 82, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1px rgba(0, 180, 247, 0.22);
+}
+
+.liquid-glass-blue:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(0, 180, 247, 0.28) 50%,
+    rgba(0, 143, 196, 0.35) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+/* 3. Blue Glass — Nossa localização */
+.liquid-glass-institutional {
+  background: linear-gradient(
+    140deg,
+    rgba(234, 248, 255, 0.19) 0%,
+    rgba(0, 143, 196, 0.22) 55%,
+    rgba(0, 107, 133, 0.28) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 14px 30px -12px rgba(0, 56, 74, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.46),
+    inset 0 -1px 1px rgba(18, 203, 181, 0.16);
+}
+
+.liquid-glass-institutional:hover {
+  background: linear-gradient(
+    140deg,
+    rgba(234, 248, 255, 0.27) 0%,
+    rgba(0, 143, 196, 0.28) 55%,
+    rgba(0, 107, 133, 0.34) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+/* 4. White & Blue Liquid Glass — Avalie-nos no Google */
+.liquid-glass-white-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(234, 248, 255, 0.84) 55%,
+    rgba(230, 248, 246, 0.86) 100%
+  );
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 16px 36px -12px rgba(0, 66, 86, 0.38),
+    0 4px 12px -2px rgba(0, 180, 247, 0.18),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(0, 143, 196, 0.18);
+}
+
+.liquid-glass-white-blue:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(234, 248, 255, 0.92) 55%,
+    rgba(230, 248, 246, 0.94) 100%
+  );
+  box-shadow:
+    0 20px 42px -12px rgba(0, 66, 86, 0.45),
+    0 6px 16px -2px rgba(0, 180, 247, 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1);
+}
+
+/* 5. Institutional Surface Glass — Life Stages & Clinic Info */
+.liquid-glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(234, 248, 255, 0.10) 55%,
+    rgba(0, 107, 133, 0.18) 100%
+  );
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 12px 28px -10px rgba(0, 58, 76, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.36);
+}
+
+/* 6. Advanced Liquid Glass — Skale Marketing Signature Card
+   Deep oceanic glass ensures crisp contrast for white typography & red emblem */
+.liquid-glass-skale {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 58, 78, 0.74) 0%,
+    rgba(0, 96, 122, 0.62) 52%,
+    rgba(0, 74, 96, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 20px 44px -12px rgba(0, 42, 58, 0.52),
+    0 6px 18px -4px rgba(0, 180, 247, 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1px rgba(18, 203, 181, 0.25);
+}
+
+.liquid-glass-skale:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 66, 88, 0.80) 0%,
+    rgba(0, 108, 136, 0.68) 52%,
+    rgba(0, 82, 106, 0.84) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.54);
+}
+
+/* Fallback for browsers without backdrop-filter support (e.g., legacy WebViews) */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass-turquoise {
+    background: linear-gradient(135deg, rgba(18, 203, 181, 0.92), rgba(0, 143, 145, 0.95));
+  }
+  .liquid-glass-blue {
+    background: linear-gradient(135deg, rgba(0, 180, 247, 0.88), rgba(0, 143, 196, 0.92));
+  }
+  .liquid-glass-institutional {
+    background: linear-gradient(140deg, rgba(0, 143, 196, 0.88), rgba(0, 107, 133, 0.94));
+  }
+  .liquid-glass-white-blue {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(234, 248, 255, 0.95));
+  }
+  .liquid-glass-surface {
+    background: linear-gradient(145deg, rgba(0, 128, 158, 0.82), rgba(0, 96, 120, 0.88));
+  }
+  .liquid-glass-skale {
+    background: linear-gradient(135deg, rgba(0, 58, 78, 0.94), rgba(0, 86, 110, 0.96));
+  }
+}
+
+/* Respect reduced motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-a,
+  .aurora-orb-b,
+  .bokeh-particle,
+  .shimmer-sweep,
+  .shimmer-sweep-delayed {
+    animation: none !important;
+  }
+}
